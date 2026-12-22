@@ -1,0 +1,187 @@
+/* Box Cricket Scorekeeper: the app's own colours, so the pages look like the scorer. */
+:root {
+  --page: #F2F4F1;
+  --sheet: #FFFFFF;
+  --quiet: #E6EBE6;
+  --ink: #17201B;
+  --pencil: #59655E;
+  --rule: #D5DBD6;
+  --grass: #1E5640;
+  --turf: #173F30;      /* the icon and score card */
+  --plate: #111614;     /* the black score plates */
+  --chalk: #F7F7F2;
+  --bails: #E8B62E;     /* the gold bar under the stumps */
+  --link: #1E5640;
+  --radius: 18px;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --figure: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Arial Narrow", "Roboto Condensed", sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0F1F19;
+    --sheet: #172B23;
+    --quiet: #1F362D;
+    --ink: #E9EFEA;
+    --pencil: #9DB0A5;
+    --rule: #2A4136;
+    --grass: #9FDDBB;
+    --turf: #173F30;
+    --link: #9FDDBB;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 17px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--bails); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 22px; }
+
+/* Top bar */
+.bar { padding: 18px 0; }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-weight: 650; letter-spacing: -0.01em; }
+.brand img { width: 36px; height: 36px; border-radius: 9px; display: block; }
+.nav { display: flex; gap: 4px; }
+.nav a { color: var(--pencil); text-decoration: none; font-size: 15px; font-weight: 550; padding: 8px 12px; border-radius: 999px; }
+.nav a:hover { color: var(--ink); background: var(--quiet); }
+.nav a[aria-current="page"] { color: var(--ink); background: var(--quiet); }
+
+/* The score card: the same dark green panel the app scores on */
+.card {
+  position: relative;
+  overflow: hidden;
+  background: var(--turf);
+  color: var(--chalk);
+  border-radius: 24px;
+  padding: 34px 32px 30px;
+  margin: 8px 0 28px;
+}
+.card::before { /* the team stripe from the scoring screen */
+  content: ""; position: absolute; left: 32px; top: 36px; width: 4px; height: 22px; background: var(--bails); border-radius: 1px;
+}
+.eyebrow { margin: 0 0 18px 16px; font-size: 15px; font-weight: 600; letter-spacing: 0.01em; color: var(--chalk); }
+.card h1 { margin: 0 0 10px; font: 700 clamp(34px, 6vw, 46px)/1.08 var(--figure); letter-spacing: -0.025em; }
+.card .lead { margin: 0; max-width: 34em; color: rgba(247, 247, 242, 0.78); font-size: 18px; }
+.card .meta { margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 26px; }
+.meta div { display: grid; gap: 2px; }
+.meta span { font-size: 14px; color: rgba(247, 247, 242, 0.7); }
+.meta strong { font: 700 20px/1.2 var(--figure); }
+
+/* Black flip plates, like 0/0 at the start of an innings */
+.plates { display: flex; align-items: center; gap: 8px; margin: 0 0 22px; }
+.plate {
+  display: grid; place-items: center;
+  min-width: 64px; height: 84px; padding: 0 10px;
+  background: var(--plate); color: var(--chalk);
+  border-radius: 6px;
+  font: 800 64px/1 var(--figure); font-stretch: condensed; letter-spacing: -0.02em;
+  position: relative;
+}
+.plate::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(255, 255, 255, 0.06); }
+.slash { width: 6px; height: 64px; background: rgba(247, 247, 242, 0.55); transform: skewX(-14deg); border-radius: 1px; margin: 0 6px; }
+.plates-note { display: grid; gap: 0; margin-left: 14px; }
+.plates-note strong { font: 700 26px/1.1 var(--figure); }
+.plates-note span { color: rgba(247, 247, 242, 0.72); font-size: 15px; }
+
+/* Content */
+main { padding-bottom: 40px; }
+.sheet {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 6px 28px;
+  margin: 0 0 18px;
+}
+.sheet > section { padding: 22px 0; border-top: 1px solid var(--rule); }
+.sheet > section:first-child { border-top: 0; }
+h2 { margin: 0 0 8px; font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; }
+h3 { margin: 0 0 4px; font-size: 17px; line-height: 1.4; }
+p { margin: 0 0 12px; }
+p:last-child, ul:last-child { margin-bottom: 0; }
+ul { margin: 0 0 12px; padding-left: 0; list-style: none; }
+li { position: relative; padding-left: 22px; margin: 0 0 10px; }
+li::before { content: ""; position: absolute; left: 2px; top: 0.72em; width: 8px; height: 8px; border-radius: 2px; background: var(--grass); }
+.muted { color: var(--pencil); }
+.k { font-weight: 600; }
+.path { font-weight: 600; white-space: nowrap; }
+
+/* "Nothing collected" ticks */
+.ticks { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 4px 0 6px; padding: 0; }
+.ticks li { display: flex; align-items: center; margin: 0; padding: 12px 14px 12px 40px; line-height: 1.3; background: var(--quiet); border-radius: 12px; font-weight: 600; font-size: 15px; }
+.ticks li::before {
+  left: 14px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%;
+  background: var(--grass) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;
+}
+@media (prefers-color-scheme: dark) {
+  .ticks li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-5' fill='none' stroke='%230F1F19' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+}
+
+/* Questions */
+details { border-top: 1px solid var(--rule); }
+summary {
+  list-style: none; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 18px 0; font-weight: 600;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: ""; flex: none; width: 10px; height: 10px; margin-right: 4px;
+  border-right: 2px solid var(--pencil); border-bottom: 2px solid var(--pencil);
+  transform: rotate(45deg) translateY(-3px); transition: transform .2s ease;
+}
+details[open] summary::after { transform: rotate(-135deg) translateY(-1px); }
+details > div { padding: 0 0 20px; color: var(--ink); }
+
+/* Buttons */
+.button {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 48px; padding: 0 22px; border-radius: 14px;
+  background: var(--bails); color: #17201B; text-decoration: none; font-weight: 650;
+}
+.button:hover { filter: brightness(1.06); }
+.button.ghost { background: transparent; color: var(--chalk); box-shadow: inset 0 0 0 1px rgba(247, 247, 242, 0.35); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+/* Tiles on the home page */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 0 0 18px; }
+.tile {
+  display: block; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--radius);
+  padding: 22px 22px 20px; color: var(--ink); text-decoration: none;
+}
+.tile:hover { border-color: var(--grass); }
+.tile h2 { font-size: 19px; margin-bottom: 4px; }
+.tile p { color: var(--pencil); font-size: 16px; }
+
+/* Footer */
+footer { border-top: 1px solid var(--rule); padding: 26px 0 40px; color: var(--pencil); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+footer a { color: var(--pencil); }
+.bails { display: block; width: 44px; height: 6px; background: var(--bails); border-radius: 1px; margin-bottom: 14px; }
+
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .card { padding: 28px 22px 24px; border-radius: 20px; }
+  .card::before { left: 22px; top: 30px; }
+  .sheet { padding: 4px 20px; }
+  .plate { min-width: 52px; height: 68px; font-size: 52px; }
+  .slash { height: 52px; }
+  .plates-note { margin-left: 8px; }
+  .nav a { padding: 8px 9px; }
+  .brand span { display: none; }
+}
+@media print {
+  body { background: #fff; }
+  .bar, footer, .actions { display: none; }
+  .card { background: none; color: #000; border: 1px solid #ccc; }
+  .card .lead, .meta span { color: #333; }
+}
